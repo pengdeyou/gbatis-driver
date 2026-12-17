@@ -39,6 +39,11 @@ func (d Dialect) AutoIncrementClause() string { return "" }
 // MaxParams 返回 65535。
 func (d Dialect) MaxParams() int { return 65535 }
 
+// DefaultValuesInsert 生成 Oracle 的无列插入语句。
+func (d Dialect) DefaultValuesInsert(table string) string {
+	return fmt.Sprintf("INSERT INTO %s DEFAULT VALUES", `"`+strings.ReplaceAll(table, `"`, `""`)+`"`)
+}
+
 // SupportsReturning 支持 RETURNING INTO。
 func (d Dialect) SupportsReturning() bool { return true }
 

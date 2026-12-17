@@ -51,6 +51,11 @@ func (DM) AutoIncrementClause() string { return "IDENTITY" }
 // MaxParams 返回 32767。
 func (DM) MaxParams() int { return 32767 }
 
+// DefaultValuesInsert 生成达梦的无列插入语句。
+func (DM) DefaultValuesInsert(table string) string {
+	return fmt.Sprintf("INSERT INTO %s DEFAULT VALUES", quoteIdent(table))
+}
+
 // SupportsReturning 支持 RETURNING。
 func (DM) SupportsReturning() bool { return true }
 
@@ -78,6 +83,11 @@ func (KingBase) AutoIncrementClause() string { return "" }
 // MaxParams 返回 65535。
 func (KingBase) MaxParams() int { return 65535 }
 
+// DefaultValuesInsert ���成人大金仓的无列插入语句。
+func (KingBase) DefaultValuesInsert(table string) string {
+	return fmt.Sprintf("INSERT INTO %s DEFAULT VALUES", quoteIdent(table))
+}
+
 // SupportsReturning 支持 RETURNING。
 func (KingBase) SupportsReturning() bool { return true }
 
@@ -104,6 +114,11 @@ func (GaussDB) AutoIncrementClause() string { return "" }
 
 // MaxParams 返回 65535。
 func (GaussDB) MaxParams() int { return 65535 }
+
+// DefaultValuesInsert 生成 GaussDB 的无列插入语句。
+func (GaussDB) DefaultValuesInsert(table string) string {
+	return fmt.Sprintf("INSERT INTO %s DEFAULT VALUES", quoteIdent(table))
+}
 
 // SupportsReturning 支持 RETURNING。
 func (GaussDB) SupportsReturning() bool { return true }
@@ -151,6 +166,11 @@ func (m MySQLCompat) AutoIncrementClause() string { return "AUTO_INCREMENT" }
 
 // MaxParams 返回 900。
 func (m MySQLCompat) MaxParams() int { return 900 }
+
+// DefaultValuesInsert 生成 MySQL 兼容方言的无列插入语句。
+func (m MySQLCompat) DefaultValuesInsert(table string) string {
+	return fmt.Sprintf("INSERT INTO %s () VALUES ()", quoteIdent(table))
+}
 
 // SupportsReturning 不支持 RETURNING。
 func (m MySQLCompat) SupportsReturning() bool { return false }
@@ -283,4 +303,9 @@ func OpenOceanBase(dsn string, opts ...gbatis.Option) (*gbatis.Engine, error) {
 func OpenTiDB(dsn string, opts ...gbatis.Option) (*gbatis.Engine, error) {
 	all := append([]gbatis.Option{gbatis.WithDialect(TiDB)}, opts...)
 	return gbatis.Open("tidb", dsn, all...)
+}
+
+// quoteIdent 给标识符加反引号。
+func quoteIdent(s string) string {
+	return "`" + strings.ReplaceAll(s, "`", "``") + "`"
 }

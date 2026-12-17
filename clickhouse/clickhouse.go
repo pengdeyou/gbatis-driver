@@ -50,6 +50,11 @@ func (d Dialect) AutoIncrementClause() string { return "" }
 // MaxParams 返回单语句参数上限（ClickHouse 建议不超过 65535）。
 func (d Dialect) MaxParams() int { return 65535 }
 
+// DefaultValuesInsert 生成 ClickHouse 的无列插入语句。
+func (d Dialect) DefaultValuesInsert(table string) string {
+	return fmt.Sprintf("INSERT INTO %s DEFAULT VALUES", d.Quote(table))
+}
+
 // SupportsReturning 不支持 RETURNING。
 func (d Dialect) SupportsReturning() bool { return false }
 

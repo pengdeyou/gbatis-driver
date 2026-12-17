@@ -41,6 +41,11 @@ func (d Dialect) AutoIncrementClause() string { return "IDENTITY" }
 // MaxParams 返回 2100（SQL Server 参数上限）。
 func (d Dialect) MaxParams() int { return 2100 }
 
+// DefaultValuesInsert 生成 SQL Server 的无列插入语句。
+func (d Dialect) DefaultValuesInsert(table string) string {
+	return fmt.Sprintf("INSERT INTO %s DEFAULT VALUES", "["+strings.ReplaceAll(table, "]", "]]")+"]")
+}
+
 // SupportsReturning 不支持 RETURNING。
 func (d Dialect) SupportsReturning() bool { return false }
 
