@@ -1,9 +1,9 @@
 module gitee.com/gbatis/gbatis-driver/v2
 
-go 1.21
+go 1.24
 
 require (
-	gitee.com/gbatis/gbatis/v2 v2.2.0
+	gitee.com/gbatis/gbatis/v2 v2.3.0
 	go.mongodb.org/mongo-driver v1.13.1
 )
 
