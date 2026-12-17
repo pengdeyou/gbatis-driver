@@ -1,5 +1,5 @@
-gitee.com/gbatis/gbatis/v2 v2.1.0 h1:sZgywKtFHP71NUilC8ESuQSAjV+YVrvofSV3nDd5S1k=
-gitee.com/gbatis/gbatis/v2 v2.1.0/go.mod h1:HzVLmViNHP6HUIND7ob6O7V3EaawkmzHQ5ynxqS2zD4=
+gitee.com/gbatis/gbatis/v2 v2.2.0 h1:egh+pxbdoXNlpi57RB0oQsLks2/8+pYDXkbMCZU4S4A=
+gitee.com/gbatis/gbatis/v2 v2.2.0/go.mod h1:HzVLmViNHP6HUIND7ob6O7V3EaawkmzHQ5ynxqS2zD4=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/dustin/go-humanize v1.0.1 h1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkpeCY=
